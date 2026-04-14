@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Test Automation Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <header>
+      <h1>AI Test Automation Assistant</h1>
+      <p class="sub">Requirements → Gherkin/BDD → Playwright TypeScript → coverage gaps</p>
+      <div class="badges">
+        <span id="health" class="badge">Checking…</span>
+        <span id="jira-badge" class="badge">Jira: …</span>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2 class="h2-inline">1. Paste requirements</h2>
+      <label for="feature">User story / acceptance criteria</label>
+      <textarea id="feature" rows="8" placeholder="Or use Jira / file upload below…"></textarea>
+      <div class="row">
+        <button type="button" id="check-quality" class="secondary">Check feature quality</button>
+        <button type="button" id="run" class="primary">Run from text</button>
+        <span id="status" class="status"></span>
+      </div>
+      <pre id="feature-quality" class="out small">Quality: —</pre>
+    </section>
+
+    <section class="panel">
+      <h2 class="h2-inline">2. Load from Jira</h2>
+      <p class="hint">Requires <code>JIRA_HOST</code>, <code>JIRA_EMAIL</code>, <code>JIRA_API_TOKEN</code> in <code>.env</code>.</p>
+      <div class="row wrap">
+        <input type="text" id="jira-key" class="input" placeholder="Issue key, e.g. PROJ-123" />
+        <button type="button" id="run-jira" class="primary">Fetch &amp; run</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="h2-inline">3. Upload requirement document</h2>
+      <p class="hint">Supported: .txt, .md, .pdf, .docx</p>
+      <div class="row wrap">
+        <input type="file" id="file" accept=".txt,.md,.pdf,.docx,.csv,text/plain" />
+        <button type="button" id="run-upload" class="primary">Parse &amp; run</button>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>Gherkin</h2>
+        <pre id="out-gherkin" class="out">—</pre>
+      </section>
+      <section class="panel">
+        <h2>Playwright (TypeScript)</h2>
+        <pre id="out-pw" class="out">—</pre>
+      </section>
+      <section class="panel wide">
+        <h2>Coverage &amp; gaps</h2>
+        <div id="out-meta" class="out prose small-meta">—</div>
+        <div id="out-cov" class="out prose">—</div>
+      </section>
+      <section class="panel wide">
+        <h2>Agent trace</h2>
+        <pre id="out-trace" class="out small">—</pre>
+      </section>
+      <section class="panel wide">
+        <h2>Prompt Engineering</h2>
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="qa">QA Analyst</button>
+          <button type="button" class="tab-btn" data-tab="ae">Automation Engineer</button>
+          <button type="button" class="tab-btn" data-tab="ca">Coverage Auditor</button>
+        </div>
+        <pre id="prompt-view" class="out">Loading prompts…</pre>
+      </section>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

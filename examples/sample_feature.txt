@@ -1,0 +1,6 @@
+Login
+- User enters email and password on the login page.
+- Invalid credentials show a clear error and do not create a session.
+- After 5 failed attempts within 15 minutes, the account is locked for 30 minutes.
+- Successful login redirects to the dashboard and shows the user's display name.
+- "Forgot password" sends a reset link to the registered email.
